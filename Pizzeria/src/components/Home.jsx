@@ -1,8 +1,27 @@
 import Header from "./Header";
 import CardPizza from "./CardPizza";
-import { pizzas } from "../utils/pizzas";
+//import { pizzas } from "../utils/pizzas";
+import {useState,useEffect} from 'react';
 
 function Home() {
+
+  const [pizzas, setPizzas] = useState([])
+
+  useEffect(()=>{
+    //llamada a API
+    try {
+    const obtenerPizzas = async () => {
+      const res = await fetch ('http://127.0.0.1:5001/api/pizzas')
+      
+      const data = await res.json();
+      setPizzas(data)
+    }
+    obtenerPizzas();
+    } catch (error) {
+      alert("Error al cargar la informacion")
+    }
+  }, [])
+
   const allCards = pizzas.map((pizza) => (
     <CardPizza
     //Estas son las props que le pasamos a CardPizza.jsx para que se rendericen en cada card, el metodo .map recorre el arreglo pizzas y por cada pizza crea una card con sus respectivas props

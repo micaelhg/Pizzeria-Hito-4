@@ -7,17 +7,19 @@ import Footer from "./components/Footer";
 import Register from "./components/Register";
 import Login from "./components/Login";
 import Cart from "./components/Cart";
+import Pizza from "./components/Pizza"
 
 
 function App() {
   return (
     <>
       <div>
-  {/*       <NavBar></NavBar>
-        <Login></Login>
-        <Register></Register>
-         <Home></Home> */}
-         <Cart></Cart>
+       <NavBar></NavBar>
+      {/*   <Login></Login>
+        <Register></Register> */}
+{/*          <Home></Home> 
+ */}{/*          <Cart></Cart> */}
+        <Pizza> </Pizza>
          <Footer></Footer>
       </div>
     </>
